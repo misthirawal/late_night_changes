@@ -41,6 +41,7 @@ import MentorProgressDashboard from "./MentorProgressDashboard";
 import ConnectionsPage from "./Connections/ConnectionsPage";
 import MessagesPage from "./Messages/MessagesPage";
 import NotificationsPage from "./Notifications/NotificationsPage";
+import MentorCommandOverview from "./MentorCommandOverview";
 import {
   ProgressOverviewCard,
   SessionsAndLinksPage,
@@ -322,7 +323,7 @@ function MentorQueue() {
   const totalMentees = uniqueMentees.size;
   const activeTeamsCount = activeTeams.size;
   const pageHeader = activeSection === "overview"
-    ? { title: "Overview", subtitle: "Evaluate. Guide. Empower." }
+    ? { title: "Overview", subtitle: "Command center: triage evaluations, manage upcoming sessions, and monitor cohort alerts." }
     : activeSection === "assessments"
       ? { title: "Assessments", subtitle: "Review assigned student skill claims." }
       : workspaceViews[activeSection];
@@ -795,6 +796,7 @@ function MentorQueue() {
             <i className={`bi ${sidebarOpen ? "bi-x-lg" : "bi-list"}`} aria-hidden="true" />
           </button>
           <div className="mentor-step1-header-copy">
+            {activeSection === "overview" && <span className="mentor-command-breadcrumb">Mentor&nbsp; / &nbsp;Command Center</span>}
             <h1>{pageHeader.title}</h1>
             {pageHeader.subtitle && <p>{pageHeader.subtitle}</p>}
           </div>
@@ -861,7 +863,20 @@ function MentorQueue() {
             </section>
           )}
 
-          {activeSection === "overview" || activeSection === "assessments" ? (
+          {activeSection === "overview" && (
+            <MentorCommandOverview
+              rows={evaluationRows}
+              sessions={upcomingSessions}
+              gaps={topSkillGaps}
+              loading={loading && !demoMode}
+              onEvaluate={openEvaluation}
+              onAddSession={openCreateSessionModal}
+              onViewQueue={() => selectSection("assessments")}
+              onViewGaps={() => selectSection("progress")}
+            />
+          )}
+
+          {activeSection === "assessments" ? (
             <>
               <div className="mentor-queue-toolbar mentor-evaluation-toolbar">
                 <label className="mentor-filter-control">
