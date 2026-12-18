@@ -38,6 +38,9 @@ import MentorEvaluationDrawer from "./MentorEvaluationDrawer";
 import MentorProfileProjects from "./MentorProfileProjects";
 import MentorSessionLinkModal from "./MentorSessionLinkModal";
 import MentorProgressDashboard from "./MentorProgressDashboard";
+import ConnectionsPage from "./Connections/ConnectionsPage";
+import MessagesPage from "./Messages/MessagesPage";
+import NotificationsPage from "./Notifications/NotificationsPage";
 import {
   ProgressOverviewCard,
   SessionsAndLinksPage,
@@ -50,6 +53,7 @@ const workspaceNavigation = [
   { key: "assessments", label: "Assessments", icon: "bi-clipboard2-check" },
   { key: "sessions", label: "Sessions & Links", icon: "bi-calendar-event" },
   { key: "progress", label: "Progress & Gaps", icon: "bi-graph-up" },
+  { key: "connections", label: "Connections", icon: "bi-people" },
   { key: "messages", label: "Messages", icon: "bi-chat-left-text" },
   { key: "notifications", label: "Notifications", icon: "bi-bell" },
 ];
@@ -78,14 +82,19 @@ const workspaceViews = {
     subtitle: "Proficiency changes and recurring student skill gaps.",
     icon: "bi-graph-up",
   },
+  connections: {
+    title: "Connections",
+    subtitle: "Manage student and peer connection requests.",
+    icon: "bi-people",
+  },
   messages: {
     title: "Messages",
-    description: "Mentor access to Messages is not enabled yet. Keep using the workspace tabs for now.",
+    subtitle: "Direct messages with connected students.",
     icon: "bi-chat-left-text",
   },
   notifications: {
     title: "Notifications",
-    description: "Mentor access to Notifications is not enabled yet. Updates will be added in a later step.",
+    subtitle: "Recent connection, message, and workspace updates.",
     icon: "bi-bell",
   },
 };
@@ -1051,6 +1060,12 @@ function MentorQueue() {
               onExportCsv={handleExportCsv}
               onViewEvidence={openEvaluation}
             />
+          ) : activeSection === "connections" ? (
+            <ConnectionsPage />
+          ) : activeSection === "messages" ? (
+            <MessagesPage />
+          ) : activeSection === "notifications" ? (
+            <NotificationsPage />
           ) : (
             <section className="mentor-workspace-placeholder" aria-label={pageHeader.title}>
               <i className={`bi ${pageHeader.icon}`} aria-hidden="true" />
